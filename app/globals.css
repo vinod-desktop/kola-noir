@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #0a0503;
+  --bg-section: #140a05;
+  --bg-card: #1e0f08;
+  --caramel: #c57b2c;
+  --caramel-light: #e6a65c;
+  --spice: #8b2500;
+  --cream: #f5ebdd;
+  --cream-muted: #c2a88a;
+
+  --gradient-hero: linear-gradient(180deg, #0a0503 0%, #1a0d06 50%, #0a0503 100%);
+  --gradient-gold: linear-gradient(135deg, #c57b2c 0%, #e6a65c 50%, #c57b2c 100%);
+  --gradient-text: linear-gradient(135deg, #f5ebdd 0%, #c57b2c 40%, #e6a65c 100%);
+
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--cream);
+  font-family: var(--font-inter);
+  font-weight: 300;
+  line-height: 1.9;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--caramel);
+  color: var(--bg-deep);
+}
+
+/* Grain texture overlay — mandatory micro-detail */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.04;
+}
+
+/* Scroll progress bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--caramel), var(--caramel-light));
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Custom cursor */
+.cursor-inner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--caramel);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.cursor-outer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--caramel);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, transform 0.1s ease-out;
+  will-change: transform;
+}
+
+.cursor-outer.cursor-hover {
+  width: 48px;
+  height: 48px;
+}
+
+/* Page transition */
+.page-fade-in {
+  animation: pageFadeIn 0.7s ease forwards;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.flavour-card {
+  border: 1px solid rgba(197, 123, 44, 0.15);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.flavour-card:hover {
+  border-color: rgba(197, 123, 44, 0.5);
+  transform: translateY(-4px);
+}
+
+.final-cta-button {
+  transition: transform 0.3s ease;
+}
+
+.final-cta-button:hover {
+  transform: scale(1.03);
+}
+
+.footer-link {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--cream-muted);
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: var(--caramel);
+}
+
+/* Scroll-reveal — single reusable class pair driven by the useReveal
+   IntersectionObserver hook. Elements start hidden/offset and ease in once,
+   the first time they cross the viewport threshold. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hairline dividers between Origin columns — scale in from the top as the
+   column around them reveals, rather than existing as a static border. */
+.origin-divider {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(197, 123, 44, 0.12);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s ease;
+}
+
+.reveal-visible .origin-divider {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .origin-divider {
+    transform: scaleY(1);
+    transition: none;
+  }
+}
